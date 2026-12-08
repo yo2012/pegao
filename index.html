@@ -400,7 +400,7 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var
   <div class="card">
     <div class="row">
       <div><label>ガイド名</label><input type="text" id="gTitle"></div>
-      <div style="flex:2"><label>公開URL（このページを置く場所）</label><input type="text" id="gBase" placeholder="https://example.github.io/pegao/"></div>
+      <div style="flex:2"><label>公開URL（このページを置く場所）</label><input type="text" id="gBase" placeholder="https://yo2012.github.io/pegao/（空欄ならこのアドレス）"></div>
     </div>
     <p class="tip">QRコードには「公開URL＋スポットの内容」が入ります。GitHub Pagesや大学サーバーなど、このHTMLを置いた場所のURLを入れてください。</p>
     <div class="row" style="margin-top:10px">
@@ -478,7 +478,8 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 /* ---------- payload ---------- */
 function encodeSpot(sp){return LZString.compressToEncodedURIComponent(JSON.stringify({g:data.title,n:sp.name,k:sp.link||"",l:sp.lines.map(x=>[x.t,x.m,x.r||"",x.a||""]),v:data.voice||null}))}
 function decodeSpot(s){try{const o=JSON.parse(LZString.decompressFromEncodedURIComponent(s));return{guide:o.g,name:o.n,link:o.k,lines:o.l.map(([t,m,r,a])=>({t,m,r,a})),voice:o.v||null}}catch(e){return null}}
-function baseUrl(){return (data.base&&data.base.trim())||location.href.split("#")[0]}
+const SITE="https://yo2012.github.io/pegao/";
+function baseUrl(){return (data.base&&data.base.trim())||SITE}
 function spotUrl(sp){return baseUrl()+"#s="+encodeSpot(sp)}
 
 /* ---------- Viewer ---------- */
